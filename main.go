@@ -1,7 +1,9 @@
 package main
 
-import "os"
+import (
+	day_01 "aoc-2026/day-01"
+)
 
 func main() {
-	Call("1", os.Getenv("AOC_SESSION"))
+	day_01.OptainIds()
 }
