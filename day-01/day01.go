@@ -8,15 +8,15 @@ import (
 	"sort"
 )
 
-func OptainIds() {
+func Solve() {
 	body, err := input.Call("1", os.Getenv("AOC_SESSION"))
 	if err != nil {
-		slog.Error("%w", err)
+		slog.Error("failed calling aoc", "error", err)
 	}
 
 	in, err := input.ParseInts(body)
 	if err != nil {
-		slog.Error("%w", err)
+		slog.Error("failed parsing puzzle input", "error", err)
 	}
 
 	m := make(map[int]int)
@@ -32,6 +32,7 @@ func OptainIds() {
 	sort.SliceStable(keys, func(i, j int) bool {
 		return m[keys[i]] > m[keys[j]]
 	})
+
 	fResult := keys[0] * keys[1] * keys[2]
 	sResult := keys[len(keys)-1] * keys[len(keys)-2] * keys[len(keys)-3]
 

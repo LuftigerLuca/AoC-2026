@@ -13,24 +13,25 @@ import (
 func Call(day string, session string) ([]byte, error) {
 	uri := fmt.Sprintf("https://adventofcode.com/2026/day/%s/input", day)
 
-	slog.Debug("Calling puzzle input", "uri", uri)
-
 	req, err := http.NewRequest(http.MethodGet, uri, nil)
 	if err != nil {
-		slog.Warn("Failed creating request", "error", err)
 		return nil, fmt.Errorf("failed creating request: %w", err)
 	}
-
 	req.Header.Add("Cookie", "session="+session)
 
 	client := &http.Client{Timeout: 15 * time.Second}
 
-	start := time.Now()
 	resp, err := client.Do(req)
 	if err != nil {
-		return nil, fmt.Errorf("request failed after %s: %w", time.Since(start), err)
+		return nil, fmt.Errorf("request failed: %w", err)
 	}
-	defer resp.Body.Close()
+
+	defer func() {
+		err := resp.Body.Close()
+		if err != nil {
+			slog.Warn("failed closing response stream", "error", err)
+		}
+	}()
 
 	if resp.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("unexpected HTTP status %s", resp.Status)
@@ -41,7 +42,6 @@ func Call(day string, session string) ([]byte, error) {
 		return nil, fmt.Errorf("failed to read response: %w", err)
 	}
 
-	slog.Info("Puzzle input received", "bytes", len(body), "duration_ms", time.Since(start).Milliseconds())
 	return body, nil
 }
 

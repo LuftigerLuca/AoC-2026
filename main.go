@@ -5,5 +5,5 @@ import (
 )
 
 func main() {
-	day01.OptainIds()
+	day01.Solve()
 }
