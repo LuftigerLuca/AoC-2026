@@ -4,12 +4,11 @@ import (
 	"aoc-2026/input"
 	"fmt"
 	"log/slog"
-	"os"
 	"sort"
 )
 
 func Solve() {
-	body, err := input.Call("1", os.Getenv("AOC_SESSION"))
+	body, err := input.Call("1")
 	if err != nil {
 		slog.Error("failed calling aoc", "error", err)
 	}

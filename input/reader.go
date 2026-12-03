@@ -5,13 +5,15 @@ import (
 	"io"
 	"log/slog"
 	"net/http"
+	"os"
 	"strconv"
 	"strings"
 	"time"
 )
 
-func Call(day string, session string) ([]byte, error) {
+func Call(day string) ([]byte, error) {
 	uri := fmt.Sprintf("https://adventofcode.com/2026/day/%s/input", day)
+	session := os.Getenv("AOC_SESSION")
 
 	req, err := http.NewRequest(http.MethodGet, uri, nil)
 	if err != nil {
