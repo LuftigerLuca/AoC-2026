@@ -60,3 +60,15 @@ func ParseInts(data []byte) ([]int, error) {
 	}
 	return nums, nil
 }
+
+func ParseForest(data []byte) [][]string {
+	fields := strings.Fields(string(data))
+	n := len(fields)
+
+	forest := make([][]string, n)
+	for i, f := range fields {
+		forest[i] = strings.Split(f, "")
+	}
+
+	return forest
+}

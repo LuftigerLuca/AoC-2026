@@ -1,9 +1,9 @@
 package main
 
 import (
-	day02 "aoc-2026/day-02"
+	day03 "aoc-2026/day-03"
 )
 
 func main() {
-	day02.Solve()
+	day03.Solve()
 }

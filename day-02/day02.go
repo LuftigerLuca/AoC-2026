@@ -36,7 +36,7 @@ func getDistance(program []string) int {
 	for _, str := range program {
 		newPos := waypoints[str]
 		steps := (newPos-currPos-1+len(waypoints))%len(waypoints) + 1
-		distance = distance + steps
+		distance += steps
 		currPos = newPos
 	}
 
